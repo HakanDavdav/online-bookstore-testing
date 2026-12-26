@@ -6,11 +6,12 @@ All failures below were observed by running the expanded suite against the origi
 
 | Defect | File | Requirement violated | Status |
 |---|---|---|---|
-| D-01 | `bookstore/pricing.py` | Premium discount at subtotal >= 10000 | Confirmed |
-| D-02 | `bookstore/orders.py` | Ordering exactly available stock is allowed | Confirmed |
-| D-03 | `bookstore/orders.py` | Only PLACED orders can be cancelled; SHIPPED is terminal | Confirmed |
+| D-01 | `bookstore/pricing.py` | Premium discount at subtotal >= 10000 | Fixed in `65d0412` |
+| D-02 | `bookstore/orders.py` | Ordering exactly available stock is allowed | Fixed in `b61e17a` |
+| D-03 | `bookstore/orders.py` | Only PLACED orders can be cancelled; SHIPPED is terminal | Fixed in `694c0d6` |
 
 Run summary before fixes: **6 failed, 75 passed** (81 tests total).
+Run summary after fixes: **81 passed**, 100% statement and 100% branch coverage.
 
 ## D-01 — Premium discount threshold excludes 10000
 
@@ -45,3 +46,11 @@ Run summary before fixes: **6 failed, 75 passed** (81 tests total).
 - Expected: cancelling a SHIPPED order raises `ValueError`; status remains SHIPPED and stock remains 3.
 - Actual: cancellation succeeds, status becomes CANCELLED, and stock is incorrectly restored from 3 to 5.
 - Proposed correction: reject cancellation unless status is `PLACED` (`order['status'] != 'PLACED'`).
+
+## Resolution verification
+
+- `65d0412` — `fix: include boundary in premium discount threshold` (D-01).
+- `b61e17a` — `fix: allow ordering exactly available stock` (D-02).
+- `694c0d6` — `fix: reject cancellation of non-placed orders` (D-03).
+- After all three fixes: `python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing` reports **81 passed** and 100% statement and branch coverage. Output: `evidence/03-after-fix.txt`.
+- The original starter baseline remains available at commit `94dd0ef`.
