@@ -145,3 +145,11 @@ Every test carries a stable ID and maps to one requirement. Test classes follow 
 | Missing mutation survivors | Classify every survivor explicitly and add tests for non-equivalent ones |
 | Secrets or personal data in a public repository | Never commit tokens, credentials, student IDs, or environment files |
 | Incomplete evidence | Keep logs, coverage XML, CI run links, and mutation records under versioned evidence files |
+
+## 12. Baseline record (Day 1)
+
+- Starter baseline commit: `94dd0ef` (`chore: preserve starter baseline`) — original files unchanged, including `.github/workflows/tests.yml`.
+- Plan commit: `bdbf858` (`docs: add persistent project plan`).
+- Starter tests preserved: `test_standard_shipping`, `test_order_reduces_stock` (2 tests).
+- Baseline CI run (push, Python 3.12): success — https://github.com/HakanDavdav/online-bookstore-testing/actions/runs/51883707701
+- Local note: Python 3.12 and pip are not installed on the workstation; CI is the authoritative Python 3.12 environment. Coverage baseline and artifacts are to be extracted from the workflow run before Phase B measurements.
