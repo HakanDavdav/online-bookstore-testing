@@ -1,0 +1,11 @@
+single test_b (before): returncode=0; 1 passed in 0.00s
+full run 1 (before): returncode=1; 1 failed, 1 passed in 0.00s
+full run 2 (before): returncode=1; 1 failed, 1 passed in 0.00s
+full run 3 (before): returncode=1; 1 failed, 1 passed in 0.00s
+full run 4 (before): returncode=1; 1 failed, 1 passed in 0.00s
+full run 5 (before): returncode=1; 1 failed, 1 passed in 0.00s
+full run 6 (before): returncode=1; 1 failed, 1 passed in 0.00s
+full run 7 (before): returncode=1; 1 failed, 1 passed in 0.00s
+full run 8 (before): returncode=1; 1 failed, 1 passed in 0.00s
+full run 9 (before): returncode=1; 1 failed, 1 passed in 0.00s
+full run 10 (before): returncode=1; 1 failed, 1 passed in 0.00s
