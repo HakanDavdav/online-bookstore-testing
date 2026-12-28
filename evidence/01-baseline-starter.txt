@@ -1,7 +1,7 @@
 ============================= test session starts ==============================
 platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- /root/bookstore_project/.venv/bin/python
 cachedir: .pytest_cache
-rootdir: /tmp/opencode/bookstore-baseline
+rootdir: /tmp/bookstore-baseline
 plugins: cov-7.1.0
 collecting ... collected 2 items
 
